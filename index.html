@@ -153,10 +153,26 @@ sudo python3 -m http.server 80     # stop it with Ctrl+C after the installation<
           <h3>Log in as <code>develop</code> on the TV</h3>
           <ol>
             <li>Press <strong>Internet@TV</strong> on the remote.</li>
-            <li>Press the <strong>red (A)</strong> button to open the login and choose <strong>Create Account</strong>.</li>
-            <li>Enter the user name <strong><code>develop</code></strong> and a PIN of your choice.</li>
-            <li>Log in with the <code>develop</code> account.</li>
+            <li>Press the <strong>red (A)</strong> button to open the login (no red button? see below).</li>
+            <li><strong>If there is no <code>develop</code> account yet, create it:</strong> choose <strong>Create Account</strong>,
+              enter the user name <strong><code>develop</code></strong> and a PIN of your choice (any 4 digits; you set it here and
+              need it to log in). Only one <code>develop</code> account is needed; it stays on the TV for later updates.
+              <strong>If it already exists, just log in.</strong></li>
+            <li>Log in: red button &rarr; select <code>develop</code> &rarr; enter the PIN.</li>
           </ol>
+          <div class="note"><strong>No red button on your remote?</strong> Many C-series remotes have no coloured A/B/C/D keys.
+            <ul>
+              <li>Send the key over the network with <a href="https://github.com/SamsungMapleFin/samsung-maplefin/blob/main/tools/tvkey.py"><code>tools/tvkey.py</code></a>
+                (Python 3, legacy Samsung remote protocol on TCP port 55000):
+<pre><code>export TV_IP=192.0.2.20          # your TV's address (Menu &rarr; Network &rarr; Network Status)
+export MY_IP=192.0.2.10          # this computer's address (shown on the TV)
+python3 tools/tvkey.py KEY_RED   # or: python3 tools/tvkey.py &lt;tv-ip&gt; KEY_RED</code></pre>
+                The first time, the TV asks whether to allow the new remote device: <strong>accept</strong> it with the
+                physical remote and run the command again.</li>
+              <li>Or use a smartphone remote app that supports the 2010 Samsung TVs (legacy network remote, port 55000) and
+                has colour keys, or any universal remote with colour keys programmed for Samsung TVs.</li>
+            </ul>
+          </div>
         </li>
         <li>
           <h3>Synchronize</h3>
