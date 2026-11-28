@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SamsungMapleFin – Jellyfin for 2010 Samsung Smart TVs</title>
+<meta name="description" content="SamsungMapleFin is a free Jellyfin client for 2010 Samsung Smart TVs (C-series, Internet@TV) plus a Jellyfin server plugin for smooth native playback.">
+<meta property="og:title" content="SamsungMapleFin">
+<meta property="og:description" content="A Jellyfin client for 2010 Samsung Smart TVs.">
+<meta property="og:image" content="https://samsungmaplefin.github.io/img/logo-512.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="80 80 352 352" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00a4dc"/><stop offset="1" stop-color="#aa5cc3"/></linearGradient></defs><polygon points="256.0,87.0 288.5,165.0 347.0,139.0 327.5,217.0 412.0,204.0 373.0,269.0 425.0,295.0 321.0,334.0 334.0,373.0 269.0,347.0 269.0,425.0 243.0,425.0 243.0,347.0 178.0,373.0 191.0,334.0 87.0,295.0 139.0,269.0 100.0,204.0 184.5,217.0 165.0,139.0 223.5,165.0" fill="url(#lg)"/></svg>
+      SamsungMapleFin
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#tvs">Supported TVs</a>
+      <a href="#install">Install</a>
+      <a href="#plugin">Server plugin</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/SamsungMapleFin">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="img/logo-512.png" alt="SamsungMapleFin logo" width="120" height="120">
+      <h1><span class="grad">SamsungMapleFin</span></h1>
+      <p class="lead">A free Jellyfin client for 2010 Samsung Smart TVs. Your 15-year-old TV, your own media
+        server, a modern-looking UI &ndash; no streaming stick required.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#install">Install on your TV</a>
+        <a class="btn" href="https://github.com/SamsungMapleFin/samsung-maplefin/releases/latest">Download</a>
+        <a class="btn" href="#plugin">Server plugin</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>What it is</h2>
+      <p class="sub">Samsung's 2010 TVs can still install &ldquo;user applications&rdquo;: HTML/JavaScript widgets that run in
+        the TV's built-in Maple browser (JavaScript 1.6, CSS 2.1, 960&times;540, a few MB of memory).
+        SamsungMapleFin is written in TypeScript, compiled into a single ES3 bundle that runs there, talks to your
+        <a href="https://jellyfin.org">Jellyfin</a> server and plays video through the TV's own hardware player.</p>
+      <div class="grid">
+        <div class="card"><div class="icon">1</div><h3>The TV app</h3><p>Browse your libraries, search, resume and watch movies and series with
+          audio and subtitle selection. Installed once over your local network.</p></div>
+        <div class="card"><div class="icon">2</div><h3>The server plugin</h3><p>Optional, recommended. Adapts Jellyfin's HLS streams to what the
+          2010 player understands: one continuous stream, fast resume, native seeking.</p></div>
+        <div class="card"><div class="icon">&#9733;</div><h3>Free software</h3><p>GPL-2.0-or-later. No accounts, no tracking, no cloud: the TV talks
+          only to your Jellyfin server.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p class="sub">Everything is usable with the arrow keys and OK; colour keys work as shortcuts.</p>
+      <div class="grid">
+        <div class="card"><h3>Easy sign-in</h3><p>Finds Jellyfin servers on your network (or enter an address), then Quick Connect or user name and password.</p></div>
+        <div class="card"><h3>Home &amp; libraries</h3><p>Hero area with hardware-decoded backdrops, Continue Watching, Next Up, latest items, library grids and search.</p></div>
+        <div class="card"><h3>Movies &amp; series</h3><p>Details with seasons and episodes, resume or play from the beginning, watched state.</p></div>
+        <div class="card"><h3>Native playback</h3><p>Video plays in the TV's hardware player; with the plugin as one continuous HLS stream.</p></div>
+        <div class="card"><h3>Seek preview</h3><p>Trickplay thumbnails while seeking, accelerated skipping, number keys to jump.</p></div>
+        <div class="card"><h3>Audio &amp; subtitles</h3><p>Track selection remembered per series. SRT, VTT and ASS drawn by the app; image subtitles burned in.</p></div>
+        <div class="card"><h3>92 languages</h3><p>Uses Jellyfin's own translations from jellyfin-web; language taken from the TV or chosen in Settings.</p></div>
+        <div class="card"><h3>Playback info</h3><p>See why Jellyfin transcodes, codecs, bitrates and buffering &ndash; right on the TV.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">Screens rendered from the app's demo data (no real libraries).</p>
+      <div class="gallery">
+        <figure><div class="placeholder">Home</div><figcaption>Home with hero and rows</figcaption></figure>
+        <figure><div class="placeholder">Details</div><figcaption>Series details and episodes</figcaption></figure>
+        <figure><div class="placeholder">Player</div><figcaption>Player with seek preview</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="tvs">
+    <div class="wrap">
+      <h2>Supported TVs</h2>
+      <p class="sub">SamsungMapleFin targets the 2010 &ldquo;C-series&rdquo; with Internet@TV.</p>
+      <table>
+        <tr><th>Tested</th><td class="ok">Samsung LE37C650 (C-series 2010, Internet@TV, Maple 5.1 browser), firmware T-VALDEUC&hellip;</td></tr>
+        <tr><th>Likely to work</th><td class="maybe">Other 2010 Samsung C-series TVs and Blu-ray players with Internet@TV (LCD, LED, plasma)</td></tr>
+        <tr><th>Not supported</th><td class="no">2011 and newer models (Smart Hub, other SDKs) and models before 2010</td></tr>
+        <tr><th>Jellyfin server</th><td>Current releases, reachable over plain <code>http</code> on your LAN, e.g. <code>http://&lt;jellyfin-host&gt;:8096</code></td></tr>
+      </table>
+      <p>Tried it on another model? Please <a href="https://github.com/SamsungMapleFin/samsung-maplefin/issues">open an issue</a>
+        with the model number, firmware version (Menu &rarr; Support &rarr; Software Upgrade) and what works.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>Install on your TV</h2>
+      <p class="sub">The 2010 firmware cannot install apps from USB, but it can download &ldquo;user applications&rdquo; from a web
+        server on your local network using the developer account <code>develop</code>. You need a computer (or NAS,
+        Raspberry Pi, ...) on the same network &ndash; only during the installation.</p>
+      <ol class="steps">
+        <li>
+          <h3>Download the widget</h3>
+          <p>Get <code>SamsungMapleFin_&lt;version&gt;_Europe_&lt;date&gt;.zip</code> and <code>widgetlist.xml</code> from the
+            <a href="https://github.com/SamsungMapleFin/samsung-maplefin/releases/latest">latest release</a>.</p>
+        </li>
+        <li>
+          <h3>Serve it on your network</h3>
+          <p>The TV requests <code>http://&lt;web-server&gt;/widgetlist.xml</code> on <strong>port 80</strong>, then downloads
+            the zip named in it. Create this layout:</p>
+<pre><code>www/
+├── widgetlist.xml
+└── Widgets/
+    └── SamsungMapleFin_0.5.21_Europe_20261128.zip</code></pre>
+          <p>Edit <code>widgetlist.xml</code>: replace <code>YOUR-WEB-SERVER</code> with your computer's LAN address. The file names the
+            exact zip and its size in bytes:</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;rsp stat="ok"&gt;
+&lt;list&gt;
+&lt;widget id="SamsungMapleFin"&gt;
+&lt;title&gt;SamsungMapleFin&lt;/title&gt;
+&lt;compression type="zip" size="293411"/&gt;
+&lt;description/&gt;
+&lt;download&gt;http://192.0.2.10/Widgets/SamsungMapleFin_0.5.21_Europe_20261128.zip&lt;/download&gt;
+&lt;/widget&gt;
+&lt;/list&gt;
+&lt;/rsp&gt;</code></pre>
+          <p>Any web server works. The quickest is Python:</p>
+<pre><code>cd www
+sudo python3 -m http.server 80     # stop it with Ctrl+C after the installation</code></pre>
+          <div class="note">Check from a phone or another computer that <code>http://&lt;your-ip&gt;/widgetlist.xml</code> opens.</div>
+        </li>
+        <li>
+          <h3>Log in as <code>develop</code> on the TV</h3>
+          <ol>
+            <li>Press <strong>Internet@TV</strong> on the remote.</li>
+            <li>Press the <strong>red (A)</strong> button to open the login and choose <strong>Create Account</strong>.</li>
+            <li>Enter the user name <strong><code>develop</code></strong> and a PIN of your choice.</li>
+            <li>Log in with the <code>develop</code> account.</li>
+          </ol>
+        </li>
+        <li>
+          <h3>Synchronize</h3>
+          <ol>
+            <li>In Internet@TV open <strong>Settings</strong> &rarr; <strong>Developer</strong>.</li>
+            <li><strong>IP Address setup</strong>: enter your web server's IP address.</li>
+            <li>Choose <strong>Synchronize user applications</strong>. The TV downloads and installs the widget.</li>
+            <li>SamsungMapleFin now appears in the Internet@TV widget list.</li>
+          </ol>
+          <p>To update later, replace the zip (and its name and size in <code>widgetlist.xml</code>) and synchronize again.</p>
+        </li>
+        <li>
+          <h3>First start</h3>
+          <ol>
+            <li>Start SamsungMapleFin from the widget list.</li>
+            <li><strong>Choose your server</strong> from the list found on your network, or enter its address
+              (<code>192.168.1.20</code> becomes <code>http://192.168.1.20:8096</code>).</li>
+            <li><strong>Sign in</strong> with Quick Connect or with user name and password.</li>
+          </ol>
+        </li>
+        <li>
+          <h3>Recommended: install the server plugin</h3>
+          <p>Without it the app plays Jellyfin's segments one after another &ndash; it works everywhere, but with a short gap every
+            30 seconds and slower seeking. <a href="#plugin">Install the plugin</a> for one continuous stream.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plugin">
+    <div class="wrap">
+      <h2>Jellyfin server plugin</h2>
+      <p class="sub">The plugin adapts Jellyfin's HLS output to the 2010 player: HLS v2 playlists, <code>HEAD</code> requests for segments,
+        an H.264 SPS fix for hardware encoders, trimmed playlists for instant resume and single trickplay thumbnails. It only adds its own
+        endpoints under <code>/SamsungMapleFin/*</code> and changes nothing for other clients.</p>
+      <ol class="steps">
+        <li>
+          <h3>Add the repository</h3>
+          <p>Jellyfin Dashboard &rarr; <strong>Plugins</strong> &rarr; <strong>Repositories</strong> &rarr; <strong>+</strong>, name it
+            <code>SamsungMapleFin</code> and paste:</p>
+          <div class="copy"><code id="repo-url">https://samsungmaplefin.github.io/manifest.json</code><button type="button" data-copy="repo-url">Copy</button></div>
+        </li>
+        <li>
+          <h3>Install</h3>
+          <p>Open the <strong>Catalog</strong>, find <strong>SamsungMapleFin</strong> (category <em>General</em>) and install it.</p>
+        </li>
+        <li>
+          <h3>Restart Jellyfin</h3>
+          <p>The app detects the plugin automatically; Settings on the TV shows the active stream mode.</p>
+        </li>
+      </ol>
+      <p>Requires Jellyfin 13.x. Manual installation, endpoints and build instructions:
+        <a href="https://github.com/SamsungMapleFin/jellyfin-plugin-samsungmaplefin">plugin repository</a>.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>FAQ &amp; troubleshooting</h2>
+      <details>
+        <summary>The TV does not find the app when synchronizing</summary>
+        <ul>
+          <li>The web server must answer on port 80: <code>http://&lt;ip&gt;/widgetlist.xml</code> (no port in the TV's IP setting).</li>
+          <li>The <code>&lt;download&gt;</code> URL must be reachable from the TV and match the zip name; <code>size</code> must match the file.</li>
+          <li>You must be logged in as <code>develop</code> in Internet@TV.</li>
+          <li>Firewalls often block port 80 (e.g. <code>ufw allow 80/tcp</code>).</li>
+        </ul>
+      </details>
+      <details>
+        <summary>The TV restarts or freezes</summary>
+        <ul>
+          <li>Do not synchronize, delete or update the widget while a video is playing; stop playback and exit the app first.</li>
+          <li>If the TV stops reacting for a minute, switch it off at the mains and back on after ~10 seconds.</li>
+          <li>To restart the app, exit with <strong>EXIT</strong> and start it again.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Server not found / cannot connect</summary>
+        <ul>
+          <li>Use the server's plain <code>http://</code> LAN address and port (default 8096). The TV's 2010 TLS stack cannot talk to modern HTTPS servers.</li>
+          <li>The automatic search scans the TV's own network on port 8096 only; enter other addresses manually.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Playback stutters, has gaps or does not start</summary>
+        <ul>
+          <li>Install the server plugin.</li>
+          <li>The TV decodes H.264 with AAC/MP3 up to 1080p; everything else is transcoded by Jellyfin, which must manage it in real time.</li>
+          <li>Settings &rarr; Logs and the playback info panel on the TV show what is going on.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Why not HTTPS, Full HD UI or native subtitles?</summary>
+        <ul>
+          <li>The TV's TLS stack is from 2010, so use your server's LAN <code>http://</code> address.</li>
+          <li>The widget resolution of these TVs is 960&times;540; video still plays at the panel's full resolution.</li>
+          <li>There is no subtitle API for streamed video: text subtitles are drawn by the app, image subtitles are burned in by the server.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Is this an official Samsung or Jellyfin app?</summary>
+        <ul><li>No. SamsungMapleFin is an independent community project, not affiliated with Samsung or the Jellyfin project.</li></ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="https://github.com/SamsungMapleFin/samsung-maplefin">TV app on GitHub</a></li>
+        <li><a href="https://github.com/SamsungMapleFin/samsung-maplefin/releases">App releases</a></li>
+        <li><a href="https://github.com/SamsungMapleFin/jellyfin-plugin-samsungmaplefin">Server plugin on GitHub</a></li>
+        <li><a href="https://github.com/SamsungMapleFin/jellyfin-plugin-samsungmaplefin/releases">Plugin releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Credits</h4>
+      <ul>
+        <li><a href="https://jellyfin.org">Jellyfin</a> &ndash; the free software media system</li>
+        <li>UI translations from <a href="https://github.com/jellyfin/jellyfin-web">jellyfin-web</a> (GPL-2.0) and its translators</li>
+      </ul>
+    </div>
+    <div>
+      <h4>License</h4>
+      <p>SamsungMapleFin and its plugin are free software under the GPL-2.0-or-later.
+        Not affiliated with Samsung or the Jellyfin project; Samsung and Jellyfin are trademarks of their respective owners.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.getAttribute('data-copy')).textContent;
+    navigator.clipboard.writeText(t).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
