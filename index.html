@@ -28,6 +28,7 @@
       <a href="#tvs">Supported TVs</a>
       <a href="#install">Install</a>
       <a href="#plugin">Server plugin</a>
+      <a href="#updates">Updates</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/SamsungMapleFin">GitHub</a>
     </nav>
@@ -87,12 +88,21 @@
   <section id="gallery">
     <div class="wrap">
       <h2>Screenshots</h2>
-      <p class="sub">Screens rendered from the app's demo data (no real libraries).</p>
+      <p class="sub">Real screens of the app (960&times;540), rendered from its screen gallery with demo data.</p>
       <div class="gallery">
-        <figure><div class="placeholder">Home</div><figcaption>Home with hero and rows</figcaption></figure>
-        <figure><div class="placeholder">Details</div><figcaption>Series details and episodes</figcaption></figure>
-        <figure><div class="placeholder">Player</div><figcaption>Player with seek preview</figcaption></figure>
+        <figure><a href="img/shots/home.jpg"><img src="img/shots/home.jpg" alt="Home: hero and Continue Watching" width="960" height="540" loading="lazy"></a><figcaption>Home: hero and Continue Watching</figcaption></figure>
+        <figure><a href="img/shots/details-movie.jpg"><img src="img/shots/details-movie.jpg" alt="Movie details" width="960" height="540" loading="lazy"></a><figcaption>Movie details</figcaption></figure>
+        <figure><a href="img/shots/details-series-episodes.jpg"><img src="img/shots/details-series-episodes.jpg" alt="Series: seasons and episodes" width="960" height="540" loading="lazy"></a><figcaption>Series: seasons and episodes</figcaption></figure>
+        <figure><a href="img/shots/library.jpg"><img src="img/shots/library.jpg" alt="Library" width="960" height="540" loading="lazy"></a><figcaption>Library</figcaption></figure>
+        <figure><a href="img/shots/player-seek-preview.jpg"><img src="img/shots/player-seek-preview.jpg" alt="Player: seek preview and subtitles" width="960" height="540" loading="lazy"></a><figcaption>Player: seek preview and subtitles</figcaption></figure>
+        <figure><a href="img/shots/player-track-menu.jpg"><img src="img/shots/player-track-menu.jpg" alt="Audio and subtitle selection" width="960" height="540" loading="lazy"></a><figcaption>Audio and subtitle selection</figcaption></figure>
+        <figure><a href="img/shots/search-results.jpg"><img src="img/shots/search-results.jpg" alt="Search" width="960" height="540" loading="lazy"></a><figcaption>Search</figcaption></figure>
+        <figure><a href="img/shots/server.jpg"><img src="img/shots/server.jpg" alt="Server selection on first start" width="960" height="540" loading="lazy"></a><figcaption>Server selection on first start</figcaption></figure>
       </div>
+      <p class="credits">Images from the Blender Foundation / Blender Studio open movies &ndash; Sintel, Big Buck Bunny, Tears of Steel,
+        Elephants Dream, Cosmos Laundromat, Spring, Sprite Fright, Coffee Run &ndash; licensed CC BY 2.5 / 3.0 / 4.0
+        (<a href="https://github.com/SamsungMapleFin/samsung-maplefin/blob/main/gallery/media/CREDITS.md">full credits</a>).
+        Titles and descriptions are made up for the gallery.</p>
     </div>
   </section>
 
@@ -119,18 +129,26 @@
         Raspberry Pi, ...) on the same network &ndash; only during the installation.</p>
       <ol class="steps">
         <li>
-          <h3>Download the widget</h3>
+          <h3>Serve the app on your network</h3>
+          <p>The TV downloads the app from a web server on your local network (port 80). The helper script does it in one command
+            &ndash; Python 3, no dependencies: it downloads the latest release, serves it, prints your computer's address and the steps
+            for the TV, and tells you when the TV has downloaded the app.</p>
+<pre><code>curl -LO https://raw.githubusercontent.com/SamsungMapleFin/samsung-maplefin/main/tools/serve-widget.py
+sudo python3 serve-widget.py          # Windows: run as administrator, without sudo</code></pre>
+          <p>Or with Docker:</p>
+<pre><code>docker run --rm -it --network host python:3-alpine sh -c \
+  "wget -qO- https://raw.githubusercontent.com/SamsungMapleFin/samsung-maplefin/main/tools/serve-widget.py | python3 -"</code></pre>
+          <p>Keep it running until the TV has installed the app, then stop it with Ctrl+C.</p>
+          <details>
+            <summary>Manual alternative: any web server</summary>
           <p>Get <code>SamsungMapleFin_&lt;version&gt;_Europe_&lt;date&gt;.zip</code> and <code>widgetlist.xml</code> from the
             <a href="https://github.com/SamsungMapleFin/samsung-maplefin/releases/latest">latest release</a>.</p>
-        </li>
-        <li>
-          <h3>Serve it on your network</h3>
           <p>The TV requests <code>http://&lt;web-server&gt;/widgetlist.xml</code> on <strong>port 80</strong>, then downloads
             the zip named in it. Create this layout:</p>
 <pre><code>www/
 ├── widgetlist.xml
 └── Widgets/
-    └── SamsungMapleFin_0.5.21_Europe_20261128.zip</code></pre>
+    └── SamsungMapleFin_0.5.25_Europe_20261128.zip</code></pre>
           <p>Edit <code>widgetlist.xml</code>: replace <code>YOUR-WEB-SERVER</code> with your computer's LAN address. The file names the
             exact zip and its size in bytes:</p>
 <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
@@ -140,7 +158,7 @@
 &lt;title&gt;SamsungMapleFin&lt;/title&gt;
 &lt;compression type="zip" size="293411"/&gt;
 &lt;description/&gt;
-&lt;download&gt;http://192.0.2.10/Widgets/SamsungMapleFin_0.5.21_Europe_20261128.zip&lt;/download&gt;
+&lt;download&gt;http://192.0.2.10/Widgets/SamsungMapleFin_0.5.25_Europe_20261128.zip&lt;/download&gt;
 &lt;/widget&gt;
 &lt;/list&gt;
 &lt;/rsp&gt;</code></pre>
@@ -148,6 +166,7 @@
 <pre><code>cd www
 sudo python3 -m http.server 80     # stop it with Ctrl+C after the installation</code></pre>
           <div class="note">Check from a phone or another computer that <code>http://&lt;your-ip&gt;/widgetlist.xml</code> opens.</div>
+          </details>
         </li>
         <li>
           <h3>Log in as <code>develop</code> on the TV</h3>
@@ -182,7 +201,8 @@ python3 tools/tvkey.py KEY_RED   # or: python3 tools/tvkey.py &lt;tv-ip&gt; KEY_
             <li>Choose <strong>Synchronize user applications</strong>. The TV downloads and installs the widget.</li>
             <li>SamsungMapleFin now appears in the Internet@TV widget list.</li>
           </ol>
-          <p>To update later, replace the zip (and its name and size in <code>widgetlist.xml</code>) and synchronize again.</p>
+          <p>This is needed only once: with the <a href="#plugin">server plugin</a> the app updates itself (see <a href="#updates">How updates work</a>).
+            Without the plugin, run <code>serve-widget.py</code> again and synchronize to update.</p>
         </li>
         <li>
           <h3>First start</h3>
@@ -205,27 +225,84 @@ python3 tools/tvkey.py KEY_RED   # or: python3 tools/tvkey.py &lt;tv-ip&gt; KEY_
   <section id="plugin">
     <div class="wrap">
       <h2>Jellyfin server plugin</h2>
-      <p class="sub">The plugin adapts Jellyfin's HLS output to the 2010 player: HLS v2 playlists, <code>HEAD</code> requests for segments,
-        an H.264 SPS fix for hardware encoders, trimmed playlists for instant resume and single trickplay thumbnails. It only adds its own
-        endpoints under <code>/SamsungMapleFin/*</code> and changes nothing for other clients.</p>
+      <p class="sub">The plugin adapts Jellyfin's HLS output to the 2010 player &ndash; HLS v2 playlists, <code>HEAD</code> requests for segments,
+        an H.264 SPS fix for hardware encoders, trimmed playlists for instant resume, single trickplay thumbnails &ndash; and ships the
+        current TV app, so the TV updates itself. It only adds its own endpoints under <code>/SamsungMapleFin/*</code> and changes
+        nothing for other clients.</p>
       <ol class="steps">
         <li>
-          <h3>Add the repository</h3>
-          <p>Jellyfin Dashboard &rarr; <strong>Plugins</strong> &rarr; <strong>Repositories</strong> &rarr; <strong>+</strong>, name it
-            <code>SamsungMapleFin</code> and paste:</p>
-          <div class="copy"><code id="repo-url">https://samsungmaplefin.github.io/manifest.json</code><button type="button" data-copy="repo-url">Copy</button></div>
+          <h3>Open the repositories</h3>
+          <p>In Jellyfin open <strong>Dashboard &rarr; Plugins &rarr; Repositories</strong> (in some versions: <em>Catalog</em> &rarr; gear icon)
+            and click <strong>+</strong>.</p>
         </li>
         <li>
-          <h3>Install</h3>
-          <p>Open the <strong>Catalog</strong>, find <strong>SamsungMapleFin</strong> (category <em>General</em>) and install it.</p>
+          <h3>Add the SamsungMapleFin repository</h3>
+          <p>Name: <code>SamsungMapleFin</code>. Repository URL:</p>
+          <div class="copy"><code id="repo-url">https://samsungmaplefin.github.io/manifest.json</code><button type="button" data-copy="repo-url">Copy</button></div>
+          <p>Save.</p>
+        </li>
+        <li>
+          <h3>Install from the Catalog</h3>
+          <p>Open the <strong>Catalog</strong>, find <strong>SamsungMapleFin</strong> (category <em>General</em>) and click <strong>Install</strong>.
+            Jellyfin picks the build for your server version.</p>
         </li>
         <li>
           <h3>Restart Jellyfin</h3>
-          <p>The app detects the plugin automatically; Settings on the TV shows the active stream mode.</p>
+          <p>Dashboard &rarr; <strong>Restart</strong> (or restart the service / container). The app detects the plugin automatically;
+            Settings on the TV shows the active stream mode.</p>
         </li>
       </ol>
-      <p>Requires Jellyfin 13.x. Manual installation, endpoints and build instructions:
+      <h3>Supported Jellyfin versions</h3>
+      <table>
+        <tr><th>Jellyfin server</th><td>Plugin build Jellyfin installs</td></tr>
+        <tr><th>12.4 and newer stable releases</th><td><code>x.y.z.0</code> &ndash; built against the official Jellyfin NuGet packages</td></tr>
+        <tr><th>13.0 unstable (nightly)</th><td><code>x.y.z.1</code> &ndash; built against the unstable server</td></tr>
+      </table>
+      <p>A new stable Jellyfin gets its own build automatically the same day. Manual installation, endpoints and build instructions:
         <a href="https://github.com/SamsungMapleFin/jellyfin-plugin-samsungmaplefin">plugin repository</a>.</p>
+    </div>
+  </section>
+
+  <section id="updates">
+    <div class="wrap">
+      <h2>How updates work</h2>
+      <p class="sub">Install once, then everything updates itself through your Jellyfin server.</p>
+      <svg class="flow" viewBox="0 0 960 170" role="img" aria-label="GitHub releases to plugin repository to Jellyfin server to TV">
+        <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00a4dc"/><stop offset="1" stop-color="#aa5cc3"/></linearGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#aa5cc3"/></marker></defs>
+        <g font-family="system-ui, sans-serif" text-anchor="middle">
+          <g><rect x="10" y="30" width="190" height="110" rx="14" fill="#15151d" stroke="url(#fg)" stroke-width="2"/>
+            <text x="105" y="68" fill="#e8e8ee" font-size="17" font-weight="700">GitHub releases</text>
+            <text x="105" y="94" fill="#9a9aae" font-size="13">app + plugin, built</text>
+            <text x="105" y="112" fill="#9a9aae" font-size="13">automatically</text></g>
+          <g><rect x="260" y="30" width="190" height="110" rx="14" fill="#15151d" stroke="url(#fg)" stroke-width="2"/>
+            <text x="355" y="68" fill="#e8e8ee" font-size="17" font-weight="700">Plugin repository</text>
+            <text x="355" y="94" fill="#9a9aae" font-size="13">manifest.json, one build</text>
+            <text x="355" y="112" fill="#9a9aae" font-size="13">per Jellyfin version</text></g>
+          <g><rect x="510" y="30" width="190" height="110" rx="14" fill="#15151d" stroke="url(#fg)" stroke-width="2"/>
+            <text x="605" y="68" fill="#e8e8ee" font-size="17" font-weight="700">Jellyfin server</text>
+            <text x="605" y="94" fill="#9a9aae" font-size="13">plugin update, serves</text>
+            <text x="605" y="112" fill="#9a9aae" font-size="13">the current TV app</text></g>
+          <g><rect x="760" y="30" width="190" height="110" rx="14" fill="#15151d" stroke="url(#fg)" stroke-width="2"/>
+            <text x="855" y="68" fill="#e8e8ee" font-size="17" font-weight="700">TV</text>
+            <text x="855" y="94" fill="#9a9aae" font-size="13">loads the newest app</text>
+            <text x="855" y="112" fill="#9a9aae" font-size="13">on start</text></g>
+          <g stroke="#aa5cc3" stroke-width="2.5" marker-end="url(#ar)"><line x1="202" y1="85" x2="256" y2="85"/><line x1="452" y1="85" x2="506" y2="85"/><line x1="702" y1="85" x2="756" y2="85"/></g>
+        </g>
+      </svg>
+      <div class="grid">
+        <div class="card"><h3>TV app</h3><p>Installed once with the developer sync. On every start it asks the plugin for a newer version
+          and loads it; if that fails, the copy built into the widget runs and the bad version is skipped. Without the plugin,
+          update by syncing again with <code>serve-widget.py</code>.</p></div>
+        <div class="card"><h3>Server plugin</h3><p>Updates appear in Dashboard &rarr; Plugins (installed automatically with auto-update).
+          New versions are released automatically when a new app is released, when a new stable Jellyfin appears (daily check) and
+          when translations change.</p></div>
+        <div class="card"><h3>Translations</h3><p>Synced weekly from jellyfin-web: 92 languages with English fallback. A change produces a
+          new app release, which reaches the TV through the plugin.</p></div>
+        <div class="card"><h3>Which version am I running?</h3><p>TV app: <strong>Settings</strong> on the TV (&ldquo;server&rdquo; when it runs
+          from the plugin). Plugin: Jellyfin <strong>Dashboard &rarr; Plugins</strong>. Both:
+          <code>http://&lt;jellyfin-host&gt;:8096/SamsungMapleFin/Info</code>.</p></div>
+      </div>
     </div>
   </section>
 
@@ -296,6 +373,7 @@ python3 tools/tvkey.py KEY_RED   # or: python3 tools/tvkey.py &lt;tv-ip&gt; KEY_
       <ul>
         <li><a href="https://jellyfin.org">Jellyfin</a> &ndash; the free software media system</li>
         <li>UI translations from <a href="https://github.com/jellyfin/jellyfin-web">jellyfin-web</a> (GPL-2.0) and its translators</li>
+        <li>Screenshot images: <a href="https://studio.blender.org/films/">Blender Foundation / Blender Studio</a> open movies (CC BY)</li>
       </ul>
     </div>
     <div>
