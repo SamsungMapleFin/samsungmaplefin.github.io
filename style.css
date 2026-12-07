@@ -146,7 +146,24 @@ footer li { margin: 4px 0; }
 
 .gallery a { display: block; }
 .credits { color: var(--muted); font-size: 0.85em; margin-top: 16px; }
-svg.flow { width: 100%; height: auto; margin: 0 0 24px; }
+/* updates: timeline of one release */
+ol.timeline { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+ol.timeline::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 4px; border-radius: 2px; background: var(--grad); }
+ol.timeline li { position: relative; padding-top: 30px; }
+ol.timeline li::before { content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--blue); border: 3px solid var(--bg); box-sizing: content-box; margin: -1px 0 0 -1px; }
+ol.timeline li:nth-child(2)::before { background: #3d8fd6; }
+ol.timeline li:nth-child(3)::before { background: #7a74cd; }
+ol.timeline li:nth-child(4)::before { background: var(--purple); }
+ol.timeline .when { font-size: 0.85em; font-weight: 700; color: #6cc9ee; }
+ol.timeline h3 { margin: 6px 0 4px; font-size: 1.05em; }
+ol.timeline p { margin: 0; color: var(--muted); font-size: 0.95em; }
+@media (max-width: 760px) {
+  ol.timeline { grid-template-columns: 1fr; gap: 22px; }
+  ol.timeline::before { left: 8px; right: auto; top: 6px; bottom: 6px; width: 4px; height: auto; background: linear-gradient(180deg, #00a4dc, #aa5cc3); }
+  ol.timeline li { padding: 0 0 0 36px; }
+}
 section h3 { margin-top: 28px; }
 ol.steps details { background: #101017; margin: 12px 0 0; }
 .card code { overflow-wrap: anywhere; }

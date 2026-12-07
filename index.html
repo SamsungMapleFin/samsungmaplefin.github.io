@@ -244,8 +244,8 @@ sudo python3 -m http.server 80     # stop it with Ctrl+C after the installation<
     <div class="wrap">
       <h2>Jellyfin server plugin</h2>
       <p class="sub">The plugin adapts Jellyfin's HLS output to the 2010 player &ndash; HLS v2 playlists, <code>HEAD</code> requests for segments,
-        an H.264 SPS fix for hardware encoders, trimmed playlists for instant resume, single trickplay thumbnails &ndash; and ships the
-        current TV app, so the TV updates itself. It only adds its own endpoints under <code>/SamsungMapleFin/*</code> and changes
+        an H.264 SPS fix for hardware encoders, trimmed playlists for instant resume, single trickplay thumbnails &ndash; and keeps the
+        TV app on your server up to date, so the TV updates itself. It only adds its own endpoints under <code>/SamsungMapleFin/*</code> and changes
         nothing for other clients.</p>
       <ol class="steps">
         <li>
@@ -284,42 +284,20 @@ sudo python3 -m http.server 80     # stop it with Ctrl+C after the installation<
   <section id="updates">
     <div class="wrap">
       <h2>How updates work</h2>
-      <p class="sub">Install once, then everything updates itself through your Jellyfin server.</p>
-      <svg class="flow" viewBox="0 0 960 170" role="img" aria-label="GitHub releases to plugin repository to Jellyfin server to TV">
-        <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00a4dc"/><stop offset="1" stop-color="#aa5cc3"/></linearGradient>
-          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#aa5cc3"/></marker></defs>
-        <g font-family="system-ui, sans-serif" text-anchor="middle">
-          <g><rect x="10" y="30" width="190" height="110" rx="14" fill="#15151d" stroke="url(#fg)" stroke-width="2"/>
-            <text x="105" y="68" fill="#e8e8ee" font-size="17" font-weight="700">GitHub releases</text>
-            <text x="105" y="94" fill="#9a9aae" font-size="13">app + plugin, built</text>
-            <text x="105" y="112" fill="#9a9aae" font-size="13">automatically</text></g>
-          <g><rect x="260" y="30" width="190" height="110" rx="14" fill="#15151d" stroke="url(#fg)" stroke-width="2"/>
-            <text x="355" y="68" fill="#e8e8ee" font-size="17" font-weight="700">Plugin repository</text>
-            <text x="355" y="94" fill="#9a9aae" font-size="13">manifest.json, one build</text>
-            <text x="355" y="112" fill="#9a9aae" font-size="13">per Jellyfin version</text></g>
-          <g><rect x="510" y="30" width="190" height="110" rx="14" fill="#15151d" stroke="url(#fg)" stroke-width="2"/>
-            <text x="605" y="68" fill="#e8e8ee" font-size="17" font-weight="700">Jellyfin server</text>
-            <text x="605" y="94" fill="#9a9aae" font-size="13">plugin update, serves</text>
-            <text x="605" y="112" fill="#9a9aae" font-size="13">the current TV app</text></g>
-          <g><rect x="760" y="30" width="190" height="110" rx="14" fill="#15151d" stroke="url(#fg)" stroke-width="2"/>
-            <text x="855" y="68" fill="#e8e8ee" font-size="17" font-weight="700">TV</text>
-            <text x="855" y="94" fill="#9a9aae" font-size="13">loads the newest app</text>
-            <text x="855" y="112" fill="#9a9aae" font-size="13">on start</text></g>
-          <g stroke="#aa5cc3" stroke-width="2.5" marker-end="url(#ar)"><line x1="202" y1="85" x2="256" y2="85"/><line x1="452" y1="85" x2="506" y2="85"/><line x1="702" y1="85" x2="756" y2="85"/></g>
-        </g>
-      </svg>
+      <p class="sub">What happens when a new version of the app comes out &ndash; if your Jellyfin server has the
+        <a href="#plugin">SamsungMapleFin plugin</a>.</p>
+      <ol class="timeline">
+        <li><span class="when">Release day</span><h3>A new version is out</h3><p>We publish it on GitHub.</p></li>
+        <li><span class="when">Within a few hours</span><h3>Your Jellyfin server gets it</h3><p>By itself &ndash; you don't need to do anything.</p></li>
+        <li><span class="when">Next time you open the app</span><h3>The TV starts the new version</h3><p>It always loads the newest one from your server.</p></li>
+        <li><span class="when">If something goes wrong</span><h3>The TV falls back</h3><p>It starts the version installed on it instead.</p></li>
+      </ol>
       <div class="grid">
-        <div class="card"><h3>TV app</h3><p>Installed once with the developer sync. On every start it asks the plugin for a newer version
-          and loads it; if that fails, the copy built into the widget runs and the bad version is skipped. Without the plugin,
-          update by synchronizing again.</p></div>
-        <div class="card"><h3>Server plugin</h3><p>Updates appear in Dashboard &rarr; Plugins (installed automatically with auto-update).
-          New versions are released automatically when a new app is released, when a new stable Jellyfin appears (daily check) and
-          when translations change.</p></div>
-        <div class="card"><h3>Translations</h3><p>Synced weekly from jellyfin-web: 92 languages with English fallback. A change produces a
-          new app release, which reaches the TV through the plugin.</p></div>
-        <div class="card"><h3>Which version am I running?</h3><p>TV app: <strong>Settings</strong> on the TV (&ldquo;server&rdquo; when it runs
-          from the plugin). Plugin: Jellyfin <strong>Dashboard &rarr; Plugins</strong>. Both:
-          <code>http://&lt;jellyfin-host&gt;:8096/SamsungMapleFin/Info</code>.</p></div>
+        <div class="card"><h3>The plugin itself</h3><p>Updates like any other Jellyfin plugin, under <strong>Dashboard &rarr; Plugins</strong>.</p></div>
+        <div class="card"><h3>No plugin?</h3><p>The TV stays on the version you installed. To update, repeat the
+          <a href="#install">installation steps</a>.</p></div>
+        <div class="card"><h3>Which version do I have?</h3><p>On the TV: <strong>Settings</strong>. On the server:
+          <strong>Dashboard &rarr; Plugins &rarr; SamsungMapleFin</strong>.</p></div>
       </div>
     </div>
   </section>
